@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081321">
+<title>Dominium Robot GO • Aprender ganha vida</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="camera" autoplay muted playsinline aria-label="Imagem da câmera"></video>
+<div id="scene" aria-label="Robô tridimensional interativo"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<header><a class="brand" href="./"><span class="brand-icon">D<span>·</span></span><span>DOMINIUM<small>ROBOT GO / 3D</small></span></a><span class="badge">LABORATÓRIO VIVO</span><button id="sound" aria-pressed="true" title="Ativar ou desativar voz">Voz ligada</button></header>
+<main>
+<section class="intro"><span class="eyebrow">OLÁ, EXPLORADOR!</span><h1>O futuro tem<br>muito a <em>ensinar.</em></h1><p>Sou o GO, seu companheiro de descobertas.<br>Traga-me para o seu mundo e vamos aprender!</p><div class="camera-actions"><button id="start" class="primary">Abrir câmera</button><button id="ar" hidden>Colocar no ambiente · AR</button></div><p id="cameraStatus" class="caption" role="status">A câmera só liga com sua permissão. Nenhuma imagem é enviada.</p></section>
+<div class="robot-label"><span class="live-dot"></span> GO ESTÁ AQUI <span class="robot-hint">Arraste para girar • toque para pular</span></div>
+<section class="control-panel" aria-label="Interaja com GO"><div class="panel-heading"><span>VAMOS BRINCAR?</span><span>ESCOLHA UM MOVIMENTO</span></div><div class="motions"><button data-motion="jump">✦ <span>Pular</span></button><button data-motion="dance">♫ <span>Dançar</span></button><button data-motion="wave">☀ <span>Dar um oi</span></button><button id="holo" aria-pressed="false">◈ <span>Holograma</span></button></div><label class="size">Tamanho do GO <input id="size" type="range" min="0.5" max="1.6" step="0.05" value="1"></label></section>
+<section class="chat-panel" aria-label="Converse com o robô"><div class="chat-title"><span class="avatar">GO</span><div><h2>Uma pergunta, uma descoberta.</h2><span id="mode">Modo educativo • sem IA generativa</span></div><button id="clear" title="Apagar conversa">Limpar</button></div><div id="messages" role="log" aria-live="polite"><p class="bubble bot">Olá! Eu sou o GO 🤖. Pode me perguntar sobre robótica, espaço, natureza e tecnologia. O que vamos descobrir?</p></div><div class="suggestions"><button data-question="O que é um robô?">O que é um robô?</button><button data-question="Por que o céu é azul?">Por que o céu é azul?</button></div><form id="chat"><label for="question" class="sr-only">Sua pergunta para GO</label><input id="question" placeholder="O que você quer descobrir?" maxlength="400" autocomplete="off" required><button id="mic" type="button" aria-label="Perguntar por voz">🎙</button><button id="send" type="submit" aria-label="Enviar pergunta">Enviar</button></form><details><summary>Ativar IA gratuita no aparelho</summary><p>A IA responde perguntas abertas e pode errar. Use com acompanhamento do professor. Requer aparelho com WebGPU e um download de centenas de MB; prefira Wi-Fi. As perguntas digitadas são processadas neste aparelho.</p><button id="loadAI">Baixar e ativar IA local</button><button id="stopAI" hidden>Voltar ao modo educativo</button><p id="aiStatus" role="status"></p></details><p class="privacy">Voz é opcional: o navegador pode enviar áudio ao serviço de reconhecimento dele. Não informe dados pessoais. A conversa não é salva pelo site.</p></section>
+</main><footer>DOMINIUM EDUCAÇÃO TECNOLÓGICA <span>Curiosidade é o nosso combustível.</span></footer>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>
