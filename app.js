@@ -1,7 +1,8 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {localAnswer,needsAdult} from './knowledge.js';
+import {attachRobotGestures} from './gestures.js';
 const $ = id=>document.getElementById(id);
-let sound=true, talking=false, stream=null, engine=null, busy=false, loading=false, history=[], action='idle', actionStart=0, yaw=0, hologram=false, scale=1, xrSession=null, hitSource=null, xrReference=null, placed=false;
+let sound=true, talking=false, stream=null, engine=null, busy=false, loading=false, history=[], action='idle', actionStart=0, yaw=0, pitch=0, hologram=false, scale=1, xrSession=null, hitSource=null, xrReference=null, placed=false;
 let renderer, scene, view, robot, head, leftArm, rightArm, leftLeg, rightLeg, mouth, reticle;
 const materials=[]; const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(text){$('toast').textContent=text;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',4500);}
@@ -24,7 +25,7 @@ function setup(){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.83,.018,8,70),blue);ring.rotation.x=Math.PI/2;ring.position.y=.02;robot.add(ring);
  reticle=new THREE.Mesh(new THREE.RingGeometry(.12,.15,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xa4f466,side:THREE.DoubleSide}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
  new ResizeObserver(resize).observe($('scene'));resize();renderer.setAnimationLoop(animate);
- let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw};renderer.domElement.setPointerCapture(e.pointerId);});renderer.domElement.addEventListener('pointermove',e=>{if(down)yaw=down.yaw+(e.clientX-down.x)*.012;});renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.abs(e.clientX-down.x)<8&&Math.abs(e.clientY-down.y)<8)motion('jump');down=null;});renderer.domElement.addEventListener('pointercancel',()=>down=null);
+ attachRobotGestures(renderer.domElement,{read:()=>({yaw,pitch,scale}),write:values=>{if(values.yaw!==undefined)yaw=values.yaw;if(values.pitch!==undefined)pitch=values.pitch;if(values.scale!==undefined){scale=values.scale;$('size').value=scale;}},tap:()=>motion('jump')});
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('A exibição 3D foi interrompida. Recarregue a página para voltar.');});
 }
 function resize(){if(!renderer||xrSession)return;const r=$('scene').getBoundingClientRect();renderer.setSize(r.width,r.height);view.aspect=r.width/r.height;view.updateProjectionMatrix();}
@@ -33,7 +34,7 @@ function animate(time,frame){
  const t=time/1000,elapsed=(performance.now()-actionStart)/1000;let jump=0;
  if(action==='jump'&&elapsed<1)jump=Math.sin(elapsed*Math.PI)*.9;else if(action==='dance'&&elapsed<5){jump=Math.abs(Math.sin(elapsed*7))*.16;}else if(action==='wave'&&elapsed<3){}else action='idle';
  if(xrSession&&frame&&hitSource){const hits=frame.getHitTestResults(hitSource);reticle.visible=!placed&&hits.length>0;if(hits.length)reticle.matrix.fromArray(hits[0].getPose(xrReference).transform.matrix);}
- if(robot){if(!xrSession){robot.position.set(0,jump+(reduce?0:Math.sin(t*1.5)*.035),0);robot.rotation.y=yaw+Math.sin(t*.6)*.09;}else{robot.position.y=robot.userData.floor+jump*.22;}
+ if(robot){if(!xrSession){robot.position.set(0,jump+(reduce?0:Math.sin(t*1.5)*.035),0);robot.rotation.y=yaw;robot.rotation.x=pitch;}else{robot.position.y=robot.userData.floor+jump*.22;}
  robot.rotation.z=action==='dance'?Math.sin(t*7)*.13:0;head.rotation.y=action==='dance'?Math.sin(t*5)*.25:0;leftArm.rotation.z=action==='dance'?Math.sin(t*8)*.7:.12;rightArm.rotation.z=action==='wave'?-2.2+Math.sin(t*12)*.3:action==='dance'?-Math.sin(t*8)*.7:-.12;leftLeg.rotation.x=action==='dance'?Math.sin(t*7)*.4:0;rightLeg.rotation.x=-leftLeg.rotation.x;mouth.scale.y=talking?1+Math.abs(Math.sin(t*15))*4:1;robot.scale.setScalar((xrSession?.22:1)*scale);}
  renderer.render(scene,view);
 }
@@ -62,8 +63,8 @@ async function startAR(){
 }
 async function loadAI(){if(loading||engine)return;if(!navigator.gpu){$('aiStatus').textContent='Este navegador não oferece WebGPU. O modo educativo continua funcionando; tente Chrome atualizado em um aparelho compatível.';return;}
  loading=true;$('loadAI').disabled=true;$('aiStatus').textContent='Verificando compatibilidade…';let candidate;
- try{const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error('gpu');const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.80');candidate=new webllm.MLCEngine({initProgressCallback:p=>{$('aiStatus').textContent=`${Math.round(p.progress*100)}% · ${p.text}`;}});await candidate.reload('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{context_window_size:2048});engine=candidate;$('mode').textContent='IA local ativa • pode cometer erros';$('aiStatus').textContent='IA pronta! As respostas são geradas neste aparelho.';$('loadAI').hidden=true;$('stopAI').hidden=false;}
- catch{await candidate?.unload().catch(()=>{});$('aiStatus').textContent='Não foi possível carregar a IA neste aparelho ou rede. O modo educativo continua disponível. Você pode tentar novamente em outro aparelho com Wi-Fi.';}
+ try{const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw Error('gpu');const webllm=await import('https://esm.run/@mlc-ai/web-llm@0.2.80');candidate=new webllm.MLCEngine({initProgressCallback:p=>{if(!loading)return;$('aiStatus').textContent=`${Math.round(p.progress*100)}% · ${p.text}`;}});await candidate.reload('Qwen2.5-0.5B-Instruct-q4f32_1-MLC',{context_window_size:2048});engine=candidate;$('mode').textContent='IA local ativa • pode cometer erros';$('aiStatus').textContent='IA pronta! As respostas são geradas neste aparelho.';$('loadAI').hidden=true;$('stopAI').hidden=false;}
+ catch{loading=false;await candidate?.unload().catch(()=>{});$('aiStatus').textContent='Não foi possível carregar a IA neste aparelho ou rede. O modo educativo continua disponível. Você pode tentar novamente em outro aparelho com Wi-Fi.';}
  finally{loading=false;$('loadAI').disabled=false;}
 }
 $('chat').addEventListener('submit',e=>{e.preventDefault();ask($('question').value);});document.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.question)));document.querySelectorAll('[data-motion]').forEach(b=>b.addEventListener('click',()=>motion(b.dataset.motion)));

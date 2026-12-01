@@ -20,6 +20,6 @@ A fala usa a síntese de voz do sistema. A entrada de voz depende do navegador e
 
 Site estático: `index.html`, `style.css`, `app.js`, `knowledge.js`. No GitHub Pages selecione **Deploy from a branch**, branch padrão, pasta `/ (root)`. Não precisa de build ou chaves. Para testar localmente, sirva esta pasta com um servidor HTTP em localhost; não abra como `file://`.
 
-Dependências fixadas: Three.js 0.170.0 (MIT), WebLLM 0.2.80 (Apache-2.0), modelo Qwen2.5-0.5B-Instruct (ver licença do provedor). Bibliotecas e modelo carregados de CDN; não há promessa de funcionamento totalmente offline.
+Dependências fixadas: Three.js 0.170.0 (MIT), WebLLM 0.2.80 (Apache-2.0), modelo Qwen2.5-0.5B-Instruct q4f32 (ver licença do provedor). Bibliotecas e modelo carregados de CDN; não há promessa de funcionamento totalmente offline.
 
 Referências: https://webllm.mlc.ai/docs/user/get_started.html e https://threejs.org/docs/ .
