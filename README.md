@@ -4,7 +4,7 @@ Experiência educativa gratuita com o robô **Cremosinho**, vestido com camisa d
 
 ## Tablets e fotos
 
-Arraste um dedo sobre o robô para girar horizontalmente e inclinar. A pinça com dois dedos muda o tamanho, com limites. Um toque curto faz pular. Os controles da página continuam disponíveis fora da área do robô.
+Arraste o corpo com um dedo para mover o Cremosinho horizontal e verticalmente pela câmera. Arraste diretamente um braço para levantá-lo ou trazê-lo à frente; cada braço mantém sua pose. No modo de foto, **Mover** é a opção inicial; **Girar** permite arrastar para girar e inclinar. Os botões **Braço esq.** e **Braço dir.** também permitem ajustar o braço escolhido arrastando em qualquer lugar da área da câmera. A pinça com dois dedos muda o tamanho, com limites. Um toque curto no corpo faz pular; no rosto alterna a expressão. As expressões **Feliz**, **Piscadinha**, **Surpreso** e **Carinho** também têm botões. Os ajustes finos incluem posição horizontal, vertical e tamanho; **Recomeçar pose** recupera a pose de abraço. Posição, braços e expressão permanecem na foto gerada.
 
 Em **Foto com Cremosinho**, a câmera ocupa a tela. Ajuste posição e tamanho e peça a um colega para enquadrar o aluno fazendo a pose do abraço. **Tirar foto** monta uma imagem com a câmera e o robô, sem os controles; **Salvar foto** baixa um PNG neste aparelho. Não há envio da foto a um servidor. A montagem é uma sobreposição: o robô fica na frente da imagem e não detecta automaticamente braços ou pessoas. **Trocar câmera** solicita a câmera frontal ou traseira quando disponível.
 
