@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {localAnswer,needsAdult} from './knowledge.js';
+import {localAnswer,needsAdult} from './knowledge.js?v=2';
 import {attachRobotGestures} from './gestures.js';
 const $ = id=>document.getElementById(id);
 let cameraFacing='environment', photoURL=null;
@@ -36,10 +36,10 @@ function resize(){if(!renderer||xrSession)return;const r=$('scene').getBoundingC
 function motion(name){action=name;actionStart=performance.now();if(name==='wave')speak('Olá, explorador! Vamos aprender juntos?');}
 function animate(time,frame){
  const t=time/1000,elapsed=(performance.now()-actionStart)/1000;let jump=0;
- if(action==='jump'&&elapsed<1)jump=Math.sin(elapsed*Math.PI)*.9;else if(action==='dance'&&elapsed<5){jump=Math.abs(Math.sin(elapsed*7))*.16;}else if(action==='wave'&&elapsed<3){}else action='idle';
+ if(action==='jump'&&elapsed<1)jump=Math.sin(elapsed*Math.PI)*.9;else if(action==='dance'&&elapsed<5){jump=Math.abs(Math.sin(elapsed*7))*.16;}else if(action==='wave'&&elapsed<3){}else if(document.body.classList.contains('photo-mode'))action='hug';else action='idle';
  if(xrSession&&frame&&hitSource){const hits=frame.getHitTestResults(hitSource);reticle.visible=!placed&&hits.length>0;if(hits.length)reticle.matrix.fromArray(hits[0].getPose(xrReference).transform.matrix);}
  if(robot){if(!xrSession){robot.position.set(0,jump+(reduce?0:Math.sin(t*1.5)*.035),0);robot.rotation.y=yaw;robot.rotation.x=pitch;}else{robot.position.y=robot.userData.floor+jump*.22;}
- robot.rotation.z=action==='dance'?Math.sin(t*7)*.13:0;head.rotation.y=action==='dance'?Math.sin(t*5)*.25:0;leftArm.rotation.z=action==='dance'?Math.sin(t*8)*.7:.12;rightArm.rotation.z=action==='wave'?-2.2+Math.sin(t*12)*.3:action==='dance'?-Math.sin(t*8)*.7:-.12;leftLeg.rotation.x=action==='dance'?Math.sin(t*7)*.4:0;rightLeg.rotation.x=-leftLeg.rotation.x;mouth.scale.y=talking?1+Math.abs(Math.sin(t*15))*4:1;robot.scale.setScalar((xrSession?.22:1)*scale);}
+ robot.rotation.z=action==='dance'?Math.sin(t*7)*.13:0;head.rotation.y=action==='dance'?Math.sin(t*5)*.25:0;leftArm.rotation.z=action==='dance'?Math.sin(t*8)*.7:action==='hug'?.65:.12;rightArm.rotation.z=action==='wave'?-2.2+Math.sin(t*12)*.3:action==='dance'?-Math.sin(t*8)*.7:action==='hug'?-.65:-.12;leftArm.rotation.x=rightArm.rotation.x=action==='hug'?-1.1:0;leftLeg.rotation.x=action==='dance'?Math.sin(t*7)*.4:0;rightLeg.rotation.x=-leftLeg.rotation.x;mouth.scale.y=talking?1+Math.abs(Math.sin(t*15))*4:1;robot.scale.setScalar((xrSession?.22:1)*scale);}
  renderer.render(scene,view);
 }
 function speak(text){if(!sound||!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.98;u.onstart=()=>talking=true;u.onend=u.onerror=()=>talking=false;speechSynthesis.speak(u);}
