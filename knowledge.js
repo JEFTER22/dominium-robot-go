@@ -13,7 +13,7 @@ const lessons = [
   [/\b(gravidade|gravitar)\b/, 'Gravidade é a atração entre corpos que têm massa. A Terra nos atrai e por isso voltamos ao chão depois de um pulo. Ela também mantém a Lua em órbita ao redor da Terra!'],
   [/\b(eletricidade|energia|eletrica)\b/, 'A eletricidade está relacionada às cargas elétricas. Em um circuito fechado, uma pilha pode fornecer energia para acender uma lâmpada. Faça experiências apenas com materiais escolares e supervisão; nunca mexa em tomadas.'],
   [/\b(dinossauro|dinossauros)\b/, 'Dinossauros surgiram há mais de 230 milhões de anos. Muitos desapareceram na extinção de cerca de 66 milhões de anos atrás, mas as aves atuais descendem de dinossauros. Fósseis ajudam cientistas a estudar essa história!'],
-  [/\b(ola|oi|bom dia|boa tarde|boa noite|nome)\b/, 'Olá! Eu sou o GO, o robô da Dominium. Adoro explorar ciência, natureza e tecnologia com você. Pergunte sobre robôs, Lua, plantas ou programação!'],
+  [/\b(ola|oi|bom dia|boa tarde|boa noite|nome)\b/, 'Olá! Eu sou o Cremosinho, o robô da Dominium. Adoro explorar ciência, natureza e tecnologia com você. Pergunte sobre robôs, Lua, plantas ou programação!'],
   [/\b(obrigad|tchau|adeus)/, 'Foi muito bom descobrir coisas com você! Continue curioso e compartilhe o que aprendeu com sua turma. Até a próxima aventura!']
 ];
 export function normalize(text) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }

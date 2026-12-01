@@ -1,10 +1,16 @@
 # Dominium Robot GO 3D
 
-Experiência educativa gratuita, sem conta para alunos e sem API paga. Versão recriada; os arquivos da versão original não estavam disponíveis.
+Experiência educativa gratuita com o robô **Cremosinho**, vestido com camisa do Colégio Pitágoras Dominium, sem conta para alunos e sem API paga. Versão recriada; os arquivos da versão original não estavam disponíveis.
+
+## Tablets e fotos
+
+Arraste um dedo sobre o robô para girar horizontalmente e inclinar. A pinça com dois dedos muda o tamanho, com limites. Um toque curto faz pular. Os controles da página continuam disponíveis fora da área do robô.
+
+Em **Foto com Cremosinho**, a câmera ocupa a tela. Ajuste posição e tamanho e peça a um colega para enquadrar o aluno fazendo a pose do abraço. **Tirar foto** monta uma imagem com a câmera e o robô, sem os controles; **Salvar foto** baixa um PNG neste aparelho. Não há envio da foto a um servidor. A montagem é uma sobreposição: o robô fica na frente da imagem e não detecta automaticamente braços ou pessoas. **Trocar câmera** solicita a câmera frontal ou traseira quando disponível.
 
 ## Usar
 
-Abra o site HTTPS diretamente no navegador do celular, fora de iframe e de prévias de aplicativos. Toque em **Abrir câmera** e permita o acesso. GO aparece sobre o vídeo; esse modo é uma sobreposição 3D, sem rastreamento do chão. Arraste para girar, ajuste o tamanho, toque para pular ou use os movimentos.
+Abra o site HTTPS diretamente no navegador do celular, fora de iframe e de prévias de aplicativos. Toque em **Abrir câmera** e permita o acesso. Cremosinho aparece sobre o vídeo; esse modo é uma sobreposição 3D, sem rastreamento do chão. Arraste para girar, ajuste o tamanho, toque para pular ou use os movimentos.
 
 Nos aparelhos com WebXR immersive-ar e hit-test, **Colocar no ambiente · AR** oferece posicionamento no espaço: mova o celular até surgir um círculo e toque para colocar o robô. Toque novamente para pular. Use o botão do navegador para sair da sessão AR. A interface de conversa é usada fora dessa sessão imersiva. No iPhone, use a sobreposição da câmera quando WebXR não estiver disponível.
 
