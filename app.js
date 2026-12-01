@@ -1,6 +1,6 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import {localAnswer,needsAdult} from './knowledge.js?v=2';
-import {attachRobotGestures} from './gestures.js?v=5';
+import {attachRobotGestures} from './gestures.js?v=6';
 const $ = id=>document.getElementById(id);
 let cameraFacing='environment', photoURL=null;
 let moveX=0,moveY=0,tool='move',expression='happy',manualLeft=null,manualRight=null,faceCanvas,faceTexture,lastFaceFrame=-1;

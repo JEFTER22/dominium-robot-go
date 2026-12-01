@@ -22,8 +22,8 @@ export function attachRobotGestures(element, controls) {
       if (Math.hypot(dx,dy)>8) moved=true;
       if (!moved) return;
       if(target==='leftArm'||target==='rightArm') {
-        const side=target==='leftArm'?1:-1;
-        controls.write({[target+'Z']:Math.min(2.8,Math.max(-2.8,start[target+'Z']+side*(-dy*.014))),[target+'X']:Math.min(1.4,Math.max(-2,start[target+'X']-dx*.012))});
+        const side=target==='leftArm'?-1:1;
+        controls.write({[target+'Z']:Math.min(2.8,Math.max(-2.8,start[target+'Z']+side*(-dy*.018))),[target+'X']:Math.min(.4,Math.max(-1.7,start[target+'X']-dx*.012))});
       } else if(target==='rotate') controls.write({yaw:start.yaw+dx*.012,pitch:Math.min(.5,Math.max(-.5,start.pitch+dy*.006))});
       else controls.write({x:Math.min(.85,Math.max(-.85,start.x+dx/Math.max(element.clientWidth,1))),y:Math.min(.85,Math.max(-.85,start.y+dy/Math.max(element.clientHeight,1)))});
     }
