@@ -8,6 +8,8 @@ Agora são três personagens selecionáveis: **Cremosinho**, **Estrelinha** (ast
 
 ## Vídeos com os robôs
 
+Ao ligar a câmera, os menus e os textos são recolhidos automaticamente. A tela mostra o robô sobre a câmera e uma barra inferior com foto, vídeo e uma engrenagem pequena. A engrenagem abre os ajustes de personagem, movimento, expressão, som e pose; **Pronto** recolhe tudo novamente. **Fechar câmera** e **Trocar câmera** ficam dentro dos ajustes. A gravação também recolhe o painel automaticamente.
+
 Abra **Fotos e vídeos com os robôs**. Escolha o personagem e o movimento: dançar, acenar, pular, girar, comemorar, bater palmas ou balançar. **Repetir movimento** mantém a animação; **Pose parada** interrompe. Arrastar para ajustar uma pose também interrompe o movimento automático.
 
 **Gravar vídeo** registra a imagem da câmera e o robô juntos, sem os controles, por até 60 segundos ou cerca de 30 MB. **Parar e salvar** encerra e abre uma prévia. O formato é detectado no navegador: MP4 quando suportado, senão WebM. Não há conversão nem API paga. A opção **Som do ambiente (microfone)** pede permissão e registra o microfone; o padrão é sem áudio, e a voz sintetizada do robô não é mixada diretamente. Mantenha a orientação do tablet durante a gravação; mudar a orientação ou deixar a página interrompe e finaliza o clipe. No iPad, o compartilhamento nativo pode oferecer salvar em Arquivos ou Fotos. O site não envia vídeos a servidores. Se o navegador não oferecer MediaRecorder/captureStream, use a gravação de tela do aparelho.

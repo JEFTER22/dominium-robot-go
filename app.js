@@ -65,15 +65,19 @@ async function ask(text){text=text.trim().slice(0,400);if(!text||busy)return;bus
 async function toggleCamera(){if(xrSession){await xrSession.end();return;}if(stream){stopCamera();return;}
  if(window.self!==window.top){$('cameraStatus').textContent='Abra este link diretamente no Chrome ou Safari, fora de aplicativos e prévias.';return;}
  $('start').disabled=true;
- try{if(!navigator.mediaDevices?.getUserMedia)throw Error('unsupported');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacing},width:{ideal:1280}},audio:false});$('camera').srcObject=stream;await $('camera').play();document.body.classList.add('camera-on');$('start').textContent='Desligar câmera';$('cameraStatus').textContent='Cremosinho aparece sobre sua câmera. Arraste para girar e ajuste o tamanho.';motion('jump',true);resize();}
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error('unsupported');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacing},width:{ideal:1280}},audio:false});$('camera').srcObject=stream;await $('camera').play();document.body.classList.add('camera-on');$('start').textContent='Desligar câmera';$('cameraStatus').textContent='Cremosinho aparece sobre sua câmera. Arraste para mover ou abra os ajustes para girar.';motion('jump',true);openPhoto();resize();}
  catch(error){stopCamera();$('cameraStatus').textContent=error.name==='NotAllowedError'?'Câmera não autorizada. Permita o acesso nas configurações do navegador ou continue no cenário 3D.':error.name==='NotFoundError'?'Nenhuma câmera foi encontrada. Você pode continuar brincando no cenário 3D.':'Não consegui abrir a câmera. Abra o link HTTPS diretamente no navegador e tente novamente.';}
  finally{$('start').disabled=false;}
 }
 function stopCamera(){recorder?.stop();stream?.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;document.body.classList.remove('camera-on');exitPhoto();$('start').textContent='Abrir câmera';$('cameraStatus').textContent='Câmera desligada. Você pode continuar no cenário 3D.';resize();}
-function exitPhoto(){document.body.classList.remove('photo-mode');$('photoTools').hidden=true;$('scene').style.removeProperty('transform');resize();}
-function openPhoto(){document.body.classList.add('photo-mode');$('photoTools').hidden=false;$('photoSize').value=scale;setTool('move');syncPositionSliders();resize();}
+function setCameraSettings(open){const wasOpen=!$('cameraSettings').hidden;$('cameraSettings').hidden=!open;$('toggleSettings').setAttribute('aria-expanded',open);$('toggleSettings').setAttribute('aria-label',open?'Fechar ajustes da câmera':'Abrir ajustes da câmera');if(open)$('closeSettings').focus();else if(wasOpen)$('toggleSettings').focus();}
+function exitPhoto(){setCameraSettings(false);document.body.classList.remove('photo-mode');$('photoTools').hidden=true;$('scene').style.removeProperty('transform');resize();}
+function openPhoto(){document.body.classList.add('photo-mode');$('photoTools').hidden=false;setCameraSettings(false);$('photoSize').value=scale;setTool('move');syncPositionSliders();resize();}
 $('photoMode').onclick=async()=>{if(!renderer){toast('O 3D não está disponível neste aparelho.');return;}if(!stream)await toggleCamera();if(stream)openPhoto();};
-$('exitPhoto').onclick=exitPhoto;
+$('exitPhoto').onclick=stopCamera;
+$('toggleSettings').onclick=()=>setCameraSettings($('cameraSettings').hidden);
+$('closeSettings').onclick=()=>setCameraSettings(false);
+$('cameraSettings').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();setCameraSettings(false);}});
 $('photoX').oninput=e=>moveX=Number(e.target.value)/100;
 $('photoY').oninput=e=>moveY=Number(e.target.value)/100;
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
@@ -90,12 +94,13 @@ function drawComposite(ctx,w,h,label='Meu abraço com'){
 }
 $('takePhoto').onclick=()=>{
  const video=$('camera');if(!stream||video.readyState<2){toast('Aguarde a imagem da câmera antes de fotografar.');return;}
+ setCameraSettings(false);
  try{const ratio=Math.min(devicePixelRatio,2,2048/Math.max(innerWidth,innerHeight)),canvas=document.createElement('canvas');canvas.width=Math.round(innerWidth*ratio);canvas.height=Math.round(innerHeight*ratio);drawComposite(canvas.getContext('2d'),canvas.width,canvas.height);
  canvas.toBlob(blob=>{if(!blob){toast('Não foi possível salvar a foto. Tente novamente.');return;}if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(blob);$('photoImage').src=photoURL;$('downloadPhoto').href=photoURL;$('downloadPhoto').download=`foto-com-${characterId}.png`;$('photoPreview').showModal();},'image/png');
  }catch{toast('Não consegui montar a foto. Tente recarregar a página.');}
 };
 recorder=new SceneRecorder({draw:(ctx,w,h)=>drawComposite(ctx,w,h,'Uma aventura com'),onTick:seconds=>{$('recordStatus').textContent=`● Gravando · 00:${String(Math.floor(seconds)).padStart(2,'0')} / 01:00`;},onError:message=>{toast(message);$('recordStatus').textContent=message;},onState:state=>{
- const active=state!=='idle';$('recordVideo').disabled=state==='preparing'||state==='saving';$('recordVideo').textContent=active?'■ Parar e salvar':'● Gravar vídeo';$('recordVideo').classList.toggle('recording',active);['exitPhoto','switchCamera','takePhoto','recordAudio'].forEach(id=>$(id).disabled=active);document.body.classList.toggle('recording-video',active);if(state==='preparing')$('recordStatus').textContent='Preparando gravação…';if(state==='saving')$('recordStatus').textContent='Preparando seu vídeo…';if(state==='idle')$('recordStatus').textContent='Vídeos de até 60 segundos. Mantenha o tablet na mesma orientação.';
+ const active=state!=='idle';if(active)setCameraSettings(false);$('recordVideo').disabled=state==='preparing'||state==='saving';$('recordVideo').textContent=active?'■ Parar e salvar':'● Gravar vídeo';$('recordVideo').setAttribute('aria-label',active?'Parar e salvar vídeo':'Gravar vídeo');$('recordVideo').classList.toggle('recording',active);['exitPhoto','switchCamera','takePhoto','recordAudio'].forEach(id=>$(id).disabled=active);document.body.classList.toggle('recording-video',active);if(state==='preparing')$('recordStatus').textContent='Preparando gravação…';if(state==='saving')$('recordStatus').textContent='Preparando seu vídeo…';if(state==='idle')$('recordStatus').textContent='Vídeos de até 60 segundos. Mantenha o tablet na mesma orientação.';
  },onResult:({blob,duration,extension})=>{
  if(videoURL)URL.revokeObjectURL(videoURL);recordedBlob=blob;recordedFilename=`aventura-com-${characterId}.${extension}`;videoURL=URL.createObjectURL(blob);$('recordedVideo').src=videoURL;$('downloadVideo').href=videoURL;$('downloadVideo').download=recordedFilename;$('videoInfo').textContent=`${Math.round(duration)} segundos · ${extension.toUpperCase()} · ${(blob.size/1048576).toFixed(1)} MB`;$('shareVideo').hidden=!navigator.canShare?.({files:[new File([blob],recordedFilename,{type:blob.type})]});$('videoPreview').showModal();
  }});
